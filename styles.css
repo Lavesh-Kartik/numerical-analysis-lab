@@ -1,0 +1,160 @@
+/* === VIEWPORT LOCK: h-screen, no outer scroll === */
+html, body, .stApp {
+    overflow: hidden !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+}
+
+/* Hide Streamlit chrome except header for sidebar toggle */
+header[data-testid="stHeader"] { background: transparent !important; }
+footer { display: none !important; }
+#MainMenu { display: none !important; }
+
+/* Compact top spacing */
+.block-container {
+    padding-top: 0rem !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+}
+[data-testid="stAppViewContainer"] > section:first-child {
+    padding-top: 0 !important;
+}
+[data-testid="stSidebarContent"] {
+    padding-top: 1rem !important;
+}
+[data-testid="stSidebar"] {
+    min-width: 280px;
+}
+
+/* === Scrollable containers: thin gold-accent scrollbars === */
+[data-testid="stVerticalBlockBorderWrapper"] > div[style*="overflow"] {
+    overflow-x: hidden !important;
+    scrollbar-width: thin;
+    scrollbar-color: #333 transparent;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #b8972e; }
+
+/* === Animations === */
+@keyframes elevateFade {
+    0% { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+    animation: elevateFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* === Smooth Plot Transitions === */
+.stPlotlyChart, [data-testid="stPlotlyChart"] {
+    animation: fadeInChart 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes fadeInChart {
+    0% { opacity: 0.1; transform: scale(0.99); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* === Typography === */
+body {
+    background-color: #121212;
+    color: #C0C0C0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+h1.main-title {
+    font-size: 2.2rem;
+    font-weight: 200;
+    letter-spacing: 2px;
+    color: #b8972e;
+    margin: -15px 0 2px 0;
+    text-transform: uppercase;
+}
+p.sub-title {
+    font-size: 1rem;
+    color: #888;
+    margin: 2px 0 10px 0;
+    letter-spacing: 1px;
+    font-weight: 300;
+}
+
+/* === Tab Overrides === */
+.stTabs [data-baseweb="tab-list"] { gap: 30px; }
+.stTabs [data-baseweb="tab"] {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 8px 0 !important;
+    color: #666;
+    font-size: 1.05rem;
+    font-weight: 300;
+    transition: color 0.3s ease;
+}
+.stTabs [data-baseweb="tab"]:hover { color: #A0A0A0; }
+.stTabs [data-baseweb="tab"][aria-selected="true"] {
+    color: #b8972e !important;
+    border-bottom: 2px solid #b8972e !important;
+}
+
+/* === Containers with border (used in Theory cards) === */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(> div[style*="border-width: 1px"]) {
+    border-color: #282828 !important;
+}
+div[data-testid="stVerticalBlockBorderWrapper"]:has(> div[style*="border-width: 1px"]):hover {
+    border-color: rgba(184, 151, 46, 0.35) !important;
+}
+
+/* === Dataframe === */
+div[data-testid="stDataFrame"] {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    border: 1px solid #222;
+}
+
+/* === Alerts (Minimalist) === */
+div[data-testid="stAlert"], div[data-testid="stNotification"] {
+    background: transparent !important;
+    border: none !important;
+    border-left: 2px solid rgba(184, 151, 46, 0.4) !important;
+    color: #888 !important;
+    border-radius: 0 !important;
+    padding: 5px 0 5px 15px !important;
+}
+div[data-testid="stAlert"] p, div[data-testid="stNotification"] p,
+div[data-testid="stAlert"] li, div[data-testid="stNotification"] li {
+    color: #888 !important;
+    font-weight: 300 !important;
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 0.5rem !important;
+}
+div[data-testid="stAlert"] strong, div[data-testid="stNotification"] strong {
+    color: rgba(184, 151, 46, 0.8) !important;
+    font-weight: 400 !important;
+}
+div[data-testid="stAlert"] svg, div[data-testid="stNotification"] svg {
+    display: none !important;
+}
+
+/* === Radio buttons === */
+div[role="radiogroup"] label {
+    background: #181818;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: 1px solid #333;
+}
+
+/* === Eval result box === */
+.eval-result {
+    background: linear-gradient(135deg, #1a1a0e, #121212);
+    border: 1px solid rgba(184, 151, 46, 0.4);
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-top: 10px;
+}
+.eval-result .val {
+    color: #b8972e;
+    font-size: 1.4rem;
+    font-weight: 600;
+    font-family: "Courier New", monospace;
+}
